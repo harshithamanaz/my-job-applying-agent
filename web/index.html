@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Agent Control Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Job Agent home">
+        <span class="brand-mark">JA</span>
+        <span><strong>Job Agent</strong><small>Control center</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-section="overview"><span>01</span>Overview</button>
+        <button class="nav-item" data-section="jobs"><span>02</span>Job pipeline</button>
+        <button class="nav-item" data-section="sources"><span>03</span>Sources</button>
+        <button class="nav-item" data-section="leads"><span>↗</span>Fresher pathways</button>
+        <button class="nav-item" data-section="activity"><span>04</span>Activity</button>
+        <button class="nav-item" data-section="profile"><span>05</span>Search profile</button>
+      </nav>
+      <div class="policy-card">
+        <span class="pulse"></span>
+        <strong>Approval mode</strong>
+        <p>No application is submitted without your approval.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PRIVATE JOB SEARCH OPERATIONS</p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="last-scan" id="last-scan">No scan recorded</span>
+          <button class="button primary" id="scan-button">Run scan now</button>
+        </div>
+      </header>
+
+      <section id="overview" class="page active">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow light">AGENT STATUS</p>
+            <h2>India opportunities.<br>Hybrid or onsite.</h2>
+            <p>Two routes: MNC graduate and junior technical roles, plus GenAI, Python and backend stack matches at established startups. India offices only; North India preferred.</p>
+          </div>
+          <div class="orbit" aria-hidden="true"><span></span><span></span><span></span><b>LIVE</b></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="grid two">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">PIPELINE</p><h3>Latest discoveries</h3></div><button class="text-button" data-jump="jobs">View all</button></div>
+            <div id="latest-jobs" class="compact-list empty">No jobs loaded.</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">SOURCE HEALTH</p><h3>Highest priority channels</h3></div><button class="text-button" data-jump="sources">Manage</button></div>
+            <div id="priority-sources" class="compact-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="jobs" class="page">
+        <div class="panel application-panel"><div><h3>Applications</h3><p id="application-mode">Apply directly on the employer website. Approvals do not submit applications.</p></div><div class="detail-actions"><button class="button secondary" id="approve-visible">Approve visible jobs</button><button class="button primary" id="open-next">Open next approved application</button><button class="button" disabled title="No application runner is connected">Auto-apply: not connected</button></div><p id="queue-summary"></p></div>
+        <details class="panel filter-panel" open><summary>Choose your filters <span id="filter-count"></span></summary>
+          <p>Choose your preferences, then click Apply filters. Applied selections are saved in this browser.</p>
+          <div class="filter-grid">
+            <label>Company type<select id="filter-company"><option value="all">All employers</option><option value="mnc">MNC</option><option value="enterprise">Enterprise</option><option value="mid-size">Established / mid-size</option><option value="startup">Startup</option><option value="unknown">Unknown</option></select></label>
+            <label>Track<select id="track-filter"><option value="all">All tracks</option><option>MNC fresher</option><option>Stack match</option><option>GenAI</option></select></label>
+            <label>Maximum required experience<select id="filter-years"><option value="all">Any experience</option><option value="0">Freshers / 0 years</option><option value="0.5">Up to 6 months</option><option value="1">Up to 1 year</option><option value="2">Up to 2 years</option><option value="3">Up to 3 years</option><option value="5">Up to 5 years</option></select></label>
+            <label>Minimum annual pay (₹)<input id="filter-salary" type="number" min="0" step="50000"></label>
+            <label>Source<select id="filter-source"><option value="all">All sources</option></select></label>
+            <label>Required skills (comma separated)<input id="filter-skill" placeholder="Python, FastAPI"></label>
+          </div>
+          <fieldset class="filter-checks"><legend>Work arrangement</legend><label><input type="checkbox" name="work-mode" value="hybrid">Hybrid</label><label><input type="checkbox" name="work-mode" value="onsite">On-site confirmed</label><label><input type="checkbox" name="work-mode" value="unknown">Office listed / arrangement unknown</label><label><input type="checkbox" name="work-mode" value="remote">Remote</label></fieldset>
+          <fieldset class="state-filter"><legend>States & Union territories</legend><div class="state-controls"><label><input id="states-all" type="checkbox">Select all locations</label><button id="states-clear" type="button" class="text-button">Clear all</button><span id="states-count"></span></div><div id="state-options" class="state-options"></div><p>For listings with multiple locations, a match in any selected state is included. Unspecified locations have their own checkbox.</p></fieldset>
+          <div class="filter-checks"><label><input id="filter-unknown-years" type="checkbox">Include unknown experience</label><label><input id="filter-unknown-pay" type="checkbox">Include unknown pay</label><label><input id="filter-senior" type="checkbox">Include senior titles</label></div>
+          <div class="detail-actions filter-apply"><button id="apply-filters" type="button" class="button primary">Apply filters</button><button id="reset-filters" class="button secondary">Restore my defaults</button><button id="clear-filters" class="button link">Show all available jobs</button><span id="filter-status" role="status" aria-live="polite">Filters applied</span></div>
+        </details>
+        <div class="toolbar">
+          <div class="tabs" id="job-tabs">
+            <button class="active" data-view="all">Filtered results</button>
+            <button data-view="shortlisted">My shortlist</button>
+            <button data-view="review">Needs approval</button>
+            <button data-view="approved">Approved</button>
+            <button data-view="applied">Applied</button>
+            <button data-view="filtered">Filtered out</button>
+          </div>
+          <label class="search"><span>Search</span><input id="job-search" placeholder="Title, company, skill or location"></label>
+        </div>
+        <div class="jobs-layout">
+          <div class="jobs-list" id="jobs-list"></div>
+          <aside class="job-detail" id="job-detail">
+            <div class="empty-detail"><span>↗</span><h3>Select a job</h3><p>See its score, filtering evidence, warnings and application link.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sources" class="page">
+        <div class="section-intro">
+          <div><p class="eyebrow">DISCOVERY NETWORK</p><h2>Sources and company sites</h2></div>
+          <p>Direct company careers and ATS boards are highest priority. Popular portals remain candidate-controlled launch points unless they provide an approved public interface.</p>
+        </div>
+        <div class="source-groups" id="source-groups"></div>
+      </section>
+
+      <section id="leads" class="page">
+        <div class="section-intro"><div><p class="eyebrow">MNC GRADUATE ROUTES</p><h2>Fresher pathways and next steps</h2></div><p>Research leads with dated official evidence. Programs are separate from open vacancies; check degree, graduation batch, pay and office placement.</p></div>
+        <div id="lead-cards" class="source-grid"></div>
+      </section>
+
+      <section id="activity" class="page">
+        <div class="section-intro"><div><p class="eyebrow">AUDIT TRAIL</p><h2>What the agent is doing</h2></div><p>Every scan and candidate decision is recorded locally.</p></div>
+        <div class="grid two"><article class="panel"><h3>Scan history</h3><div id="scan-history" class="timeline"></div></article><article class="panel"><h3>Decision history</h3><div id="event-history" class="timeline"></div></article></div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="section-intro"><div><p class="eyebrow">YOUR PREFERENCES</p><h2>Your search profile</h2></div><p>Choose and save your preferences using the selectable filters in Job pipeline.</p><button class="button primary" data-jump="jobs">Edit my filters</button></div>
+        <div id="profile-content" class="profile-grid"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="filters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

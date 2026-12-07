@@ -1,0 +1,33 @@
+profile.json
+candidate_evidence.json
+*.sqlite3
+review_queue.html
+logs/
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+dist/
+build/
+*.egg-info/
+
+
+# Additional privacy and local runtime protection
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+*.egg-info/
+.env
+.env.*
+!.env.example
+
+# Private documents and local data
+*.pdf
+*.docx
+*.xlsx
+*.csv
+*.sqlite*
+*.db
+*.log
